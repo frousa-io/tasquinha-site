@@ -203,6 +203,12 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .hero h1{font-size:clamp(28px,5.5vw,44px);margin:0 auto var(--s2);max-width:560px}
 .hero .sub{font-size:13px;margin:0 auto var(--s4);max-width:560px;line-height:1.4}
 .hero .sub strong{font-family:Metafora,serif;font-weight:700;font-size:18px;letter-spacing:.04em;line-height:1.2}
+.open-now{display:flex;align-items:center;justify-content:center;gap:8px;min-height:20px;margin:calc(var(--s2)*-1) auto var(--s3);font-size:12px;letter-spacing:.16em}
+.open-now:empty{visibility:hidden}
+.open-now::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+.open-now.is-open::before{background:#2f7a4a;border-color:#2f7a4a}
+.open-now.is-soon::before{background:#C98A1B;border-color:#C98A1B}
+.hrs.today,.hrs.today strong{color:var(--gold)}
 .btns{display:flex;flex-direction:column;gap:var(--s2);align-items:center;width:100%}
 .tc-link{display:block;width:92px;margin:var(--s4) auto 0}
 .tc-badge{display:block;width:92px;height:auto}
@@ -342,7 +348,7 @@ body:has(.nav.open) .cookie{display:none}
 .mintro-txt p{font-family:MetaforaLight,serif;font-size:15px;line-height:1.6;letter-spacing:.04em;margin:0 0 var(--s3);text-align:left}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Tasquinha do Brasileiro","alternateName":["Tasquinha do Brasileiro | Viseu","Tasquinha do Brasileiro Viseu"],"url":"https://tasquinhadobrasileiro.pt/","inLanguage":"pt-PT"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","@id":"https://tasquinhadobrasileiro.pt/#restaurant","name":"Tasquinha do Brasileiro","alternateName":"Tasquinha do Brasileiro | Viseu","description":"Cozinha tradicional portuguesa desde 1965. Refeições, petiscos, take-away e jantares de grupo e de empresa em Viseu.","url":"https://tasquinhadobrasileiro.pt/","image":"https://tasquinhadobrasileiro.pt/assets/og-image.jpg","logo":"https://tasquinhadobrasileiro.pt/assets/apple-touch-icon.png","telephone":"+351928057856","servesCuisine":["Portuguesa"],"priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Rua Camilo Castelo Branco","postalCode":"3510-427","addressLocality":"Viseu","addressRegion":"Viseu","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Wednesday","Thursday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Tuesday","opens":"09:00","closes":"15:30"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"09:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"22:00"}],"hasMenu":"https://tasquinhadobrasileiro.pt/#menus","acceptsReservations":"True","sameAs":["https://www.instagram.com/tasquinhadobrasileiro","https://www.facebook.com/TasquinhadoBrasileiro/","https://www.tripadvisor.com/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html"],"areaServed":"Viseu","geo":{"@type":"GeoCoordinates","latitude":40.651494552502164,"longitude":-7.909770936640266}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","@id":"https://tasquinhadobrasileiro.pt/#restaurant","name":"Tasquinha do Brasileiro","alternateName":"Tasquinha do Brasileiro | Viseu","description":"Cozinha tradicional portuguesa desde 1965. Refeições, petiscos, take-away e jantares de grupo e de empresa em Viseu.","url":"https://tasquinhadobrasileiro.pt/","image":"https://tasquinhadobrasileiro.pt/assets/og-image.jpg","logo":"https://tasquinhadobrasileiro.pt/assets/apple-touch-icon.png","telephone":"+351928057856","servesCuisine":["Portuguesa"],"priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Rua Camilo Castelo Branco","postalCode":"3510-427","addressLocality":"Viseu","addressRegion":"Viseu","addressCountry":"PT"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"21:00"}],"hasMenu":"https://tasquinhadobrasileiro.pt/#menus","acceptsReservations":"True","sameAs":["https://www.instagram.com/tasquinhadobrasileiro","https://www.facebook.com/TasquinhadoBrasileiro/","https://www.tripadvisor.com/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html"],"areaServed":"Viseu","geo":{"@type":"GeoCoordinates","latitude":40.651494552502164,"longitude":-7.909770936640266}}</script>
 <link rel="canonical" href="https://tasquinhadobrasileiro.pt/">
 <script>(function(){if(Date.now()>=Date.parse('2027-01-07T00:00:00Z'))document.documentElement.classList.add('natal-off');document.addEventListener('DOMContentLoaded',function(){var y=document.getElementById('ano');if(y)y.textContent=new Date().getFullYear();});})();</script>
 </head>
@@ -419,13 +425,14 @@ body:has(.nav.open) .cookie{display:none}
 </svg></h1>
     <p class="kicker" data-i18n="kicker">Desde 1965 · Viseu</p>
     <p class="sub"><strong data-i18n="sub">Comida Tradicional Portuguesa</strong><br><span data-i18n="sub2">Servida com alma de tasquinha</span></p>
+    <p class="open-now" id="open-now"></p>
     <div class="btns">
       <a class="btn" href="https://wa.me/351928057856?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20reserva" target="_blank" rel="noopener" data-i18n="btnRes">Reservar Mesa</a>
       <button type="button" class="btn line" data-open="takeaway" data-i18n="btnTake">Encomendar take-away</button>
     </div>
     <a class="tc-link" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="Tasquinha do Brasileiro no TripAdvisor"><img class="tc-badge" src="assets/travelers-choice-bordo.svg" alt="Travelers' Choice" width="253" height="258"></a>
   </div>
-  <a class="scroll-hint" href="#menu" data-i18n="scrollH">Deslize para ver mais</a>
+  <a class="scroll-hint" href="#historia" data-i18n="scrollH">Deslize para ver mais</a>
 </section>
 
 
@@ -969,14 +976,14 @@ body:has(.nav.open) .cookie{display:none}
     </div>
     <div class="fc">
       <h3 class="fh" data-i18n="hoursL">Horário</h3>
-      <div class="hbox">
-        <p class="hrs">Segunda-feira <strong>09:00–20:00</strong></p>
-        <p class="hrs">Terça-feira <strong>09:00–15:30</strong></p>
-        <p class="hrs">Quarta-feira <strong>09:00–20:00</strong></p>
-        <p class="hrs">Quinta-feira <strong>09:00–20:00</strong></p>
-        <p class="hrs">Sexta-feira <strong>09:00–23:00</strong></p>
-        <p class="hrs">Sábado <strong>09:00–22:00</strong></p>
-        <p class="hrs">Domingo <strong>Fechado</strong></p>
+      <div class="hbox" data-fechos="">
+        <p class="hrs" data-d="1" data-h="09:00-20:00">Segunda-feira <strong>09:00–20:00</strong></p>
+        <p class="hrs" data-d="2" data-h="09:00-15:30">Terça-feira <strong>09:00–15:30</strong></p>
+        <p class="hrs" data-d="3" data-h="09:00-20:00">Quarta-feira <strong>09:00–20:00</strong></p>
+        <p class="hrs" data-d="4" data-h="09:00-20:00">Quinta-feira <strong>09:00–20:00</strong></p>
+        <p class="hrs" data-d="5" data-h="09:00-23:00">Sexta-feira <strong>09:00–23:00</strong></p>
+        <p class="hrs" data-d="6" data-h="09:00-22:00">Sábado <strong>09:00–22:00</strong></p>
+        <p class="hrs" data-d="0" data-h="">Domingo <strong>Fechado</strong></p>
       </div>
     </div>
     <div class="fc">
@@ -1112,6 +1119,33 @@ const I18N = {
     requestAnimationFrame(step);
   }
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal:not([hidden])').forEach(closeM); });
+})();
+
+(function(){
+  const out=document.getElementById('open-now'), box=document.querySelector('.hbox'); if(!out||!box) return;
+  const DAYS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  const WD={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};
+  const toMin=s=>{ const [a,b]=s.split(':'); return +a*60 + +b; };
+  const hours={};
+  box.querySelectorAll('.hrs[data-d]').forEach(r=>{ const v=r.dataset.h; hours[r.dataset.d]=v?v.split('-').map(toMin):null; });
+  const fechos=(box.dataset.fechos||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const at=t=>{ const p={}; fmt.formatToParts(t).forEach(x=>p[x.type]=x.value); return {d:WD[p.weekday],ymd:p.year+'-'+p.month+'-'+p.day,min:+p.hour*60 + +p.minute}; };
+  const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+  const slot=l=>fechos.includes(l.ymd)?null:hours[l.d];
+  function update(){
+    const now=Date.now(), t=at(now), s=slot(t);
+    box.querySelectorAll('.hrs').forEach(r=>r.classList.toggle('today',r.dataset.d==String(t.d)&&!fechos.includes(t.ymd)));
+    let txt, cls='';
+    if(s&&t.min>=s[0]&&t.min<s[1]){
+      if(s[1]-t.min<=30){ txt='Fecha em breve · às '+hm(s[1]); cls='is-soon'; } else { txt='Aberto agora · fecha às '+hm(s[1]); cls='is-open'; }
+    } else if(s&&t.min<s[0]){ txt='Fechado · abre hoje às '+hm(s[0]); }
+    else {
+      for(let k=1;k<=14;k++){ const n=at(now+k*86400000), ns=slot(n); if(ns){ txt='Fechado · abre '+(k===1?'amanhã':DAYS[n.d])+' às '+hm(ns[0]); break; } }
+    }
+    out.textContent=txt||''; out.className='open-now '+cls;
+  }
+  update(); setInterval(update,60000);
 })();
 </script>
 <script src="assets/consent.js" defer></script>
