@@ -1,6 +1,6 @@
 /*
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-2J4kIoCzqYo3NBLyM7y6FZIF2SIe15qI+kjz3J8e99g=' 'sha256-HrMwQdb7I0bLRBR4PfLNnlA0Pun7NxS1iTrmbXNR7hc=' 'sha256-KD8dl00NlSw1SfiIeZdKype9GNF4J6SJ76AMuoVrzFg=' 'sha256-SKZUKQ9QnS99GfXl3ISBk7ztz8hxa3IrptPH+vyeunM=' 'sha256-eqbJWcmX9v7xuOX/lfQTM1EUiD3Woa6mG/Td7FyHQlU=' 'sha256-fZw4gUUppig8LDOlcPBK1nx/sk+KemKNFvFSIGzSD/Y=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net; form-action https://wa.me; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none';
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-2J4kIoCzqYo3NBLyM7y6FZIF2SIe15qI+kjz3J8e99g=' 'sha256-KD8dl00NlSw1SfiIeZdKype9GNF4J6SJ76AMuoVrzFg=' 'sha256-RpgbbrO2GJxE+uvjngGkSb1IQNxMxnqZn7TA8WU6Hz0=' 'sha256-SKZUKQ9QnS99GfXl3ISBk7ztz8hxa3IrptPH+vyeunM=' 'sha256-WNlHHLRDndAZX5wKpqTQMtOF+8kEkszKudNLKvBuQbo=' 'sha256-eqbJWcmX9v7xuOX/lfQTM1EUiD3Woa6mG/Td7FyHQlU=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com https://stats.g.doubleclick.net; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.googletagmanager.com https://stats.g.doubleclick.net; form-action https://wa.me; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; object-src 'none';
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
@@ -9,5 +9,9 @@
   X-Robots-Tag: index, follow
 /assets/*
   Cache-Control: public, max-age=604800
+/assets/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.woff
+  Cache-Control: public, max-age=31536000, immutable
 /*.html
   Cache-Control: no-cache

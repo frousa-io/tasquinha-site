@@ -9,6 +9,9 @@
 <meta name="description" content="Tasquinha do Brasileiro, Viseu: cozinha tradicional portuguesa desde 1965. Jantares de grupo e empresas em ambiente familiar e catering para qualquer ocasião.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/hero-landscape.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/95943d442cba0ebe45be751030f978e5.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/DecimaPro.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tasquinha do Brasileiro">
 <meta property="og:locale" content="pt_PT">
@@ -18,20 +21,19 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>:root{color-scheme:light only}
 
-@font-face{font-family:Metafora;src:url(assets/77b4da5acffe1872cff41e7902af8953.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:DecimaPro;src:url(assets/DecimaPro.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:GalaBiline;src:url(assets/GalaBiline.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:MetaforaLight;src:url(assets/95943d442cba0ebe45be751030f978e5.woff) format("woff");font-weight:300;font-style:oblique;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(assets/CormorantGaramond-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Metafora;src:url(assets/77b4da5acffe1872cff41e7902af8953.woff2) format("woff2"),url(assets/77b4da5acffe1872cff41e7902af8953.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:DecimaPro;src:url(assets/DecimaPro.woff2) format("woff2"),url(assets/DecimaPro.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:GalaBiline;src:url(assets/GalaBiline.woff2) format("woff2"),url(assets/GalaBiline.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:MetaforaLight;src:url(assets/95943d442cba0ebe45be751030f978e5.woff2) format("woff2"),url(assets/95943d442cba0ebe45be751030f978e5.woff) format("woff");font-weight:300;font-style:oblique;font-display:swap}
 :root{--bordo:#7A1A24;--cream:#F3EADB;--ink:#2a1417;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:112px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 html,body{margin:0;background:var(--cream);color:var(--bordo);font-family:MetaforaLight,serif;font-size:14px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase}
 a{color:inherit}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--bordo);outline-offset:4px}
 .wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 var(--s3)}
 h1{font-family:Metafora,serif;font-weight:700;line-height:1.2;letter-spacing:.06em;margin:0}
@@ -221,6 +223,13 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .slides figcaption{position:absolute;left:0;right:0;top:0;padding:12px 16px;z-index:1;color:var(--cream);background:linear-gradient(rgba(42,20,23,.6),rgba(42,20,23,0));font-family:Metafora,serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-align:left}
 .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--cream);font-size:34px;cursor:pointer;z-index:2;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .sl-prev{left:12px}.sl-next{right:12px}
+.mpause{position:absolute;right:10px;bottom:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(42,20,23,.55);color:var(--cream);transition:background-color .2s ease}
+.mpause:hover{background:rgba(42,20,23,.75)}
+.mpause svg{width:14px;height:14px;fill:currentColor}
+.mpause .i-play,.mpause.paused .i-pause{display:none}
+.mpause.paused .i-play{display:block}
+.mq-wrap{position:relative}
+.mq-wrap .mpause{right:calc(var(--s3)*-1 + 12px);bottom:12px}
 .sl-dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
 .sl-dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(243,234,219,.7);cursor:pointer}
 .sl-dots button.on{background:var(--cream)}
@@ -353,7 +362,7 @@ body:has(.nav.open) .cookie{display:none}
     <div class="nav-foot"><a class="nav-tel" href="tel:+351928057856">+351 928 057 856</a><small class="tel-note">Chamada para rede móvel nacional</small><div class="icons">
   <a class="ic" href="https://www.facebook.com/TasquinhadoBrasileiro" target="_blank" rel="noopener" aria-label="Facebook"><svg class="fb-glyph" viewBox="0 0 24 24" width="22" height="22" fill="#7A1A24" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/></svg></a>
   <a class="ic" href="https://www.instagram.com/tasquinhadobrasileiro/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#7A1A24" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="#7A1A24" stroke="none"/></svg></a>
-  <a class="ic" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><img class="tc-a" src="assets/tc-owl-bordo.svg" alt="TripAdvisor"><img class="tc-b" src="assets/tc-owl-gold.svg" alt=""></a>
+  <a class="ic" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><img class="tc-a" src="assets/tc-owl-bordo.svg" alt="TripAdvisor" width="154" height="196"><img class="tc-b" src="assets/tc-owl-gold.svg" alt="" width="154" height="196"></a>
 </div></div>
     <button type="button" class="burger" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
@@ -414,7 +423,7 @@ body:has(.nav.open) .cookie{display:none}
       <a class="btn" href="https://wa.me/351928057856?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20reserva" target="_blank" rel="noopener" data-i18n="btnRes">Reservar Mesa</a>
       <button type="button" class="btn line" data-open="takeaway" data-i18n="btnTake">Encomendar take-away</button>
     </div>
-    <a class="tc-link" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="Tasquinha do Brasileiro no TripAdvisor"><img class="tc-badge" src="assets/travelers-choice-bordo.svg" alt="Travelers' Choice"></a>
+    <a class="tc-link" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="Tasquinha do Brasileiro no TripAdvisor"><img class="tc-badge" src="assets/travelers-choice-bordo.svg" alt="Travelers' Choice" width="253" height="258"></a>
   </div>
   <a class="scroll-hint" href="#menu" data-i18n="scrollH">Deslize para ver mais</a>
 </section>
@@ -435,15 +444,16 @@ body:has(.nav.open) .cookie{display:none}
       <p>A tasquinha será sempre do Brasileiro, mas a comida será tradicionalmente portuguesa.</p>
     </div>
     <div class="slides" id="slides" role="region" aria-roledescription="carrossel" aria-label="Fotografias da história da casa">
-      <figure class="on"><img src="assets/fachada-2018.webp" alt="Fachada d'O Brasileiro em 2018"><figcaption>O Brasileiro - 2018</figcaption></figure>
-      <figure><img src="assets/arnaldo-anabela.webp" alt="Arnaldo e Anabela"><figcaption>Arnaldo e Anabela</figcaption></figure>
-      <figure><img src="assets/anabela-arnaldo-1986.webp" alt="Anabela e Arnaldo em 1986"><figcaption>Anabela e Arnaldo - 1986</figcaption></figure>
-      <figure><img src="assets/lucia-1998.webp" alt="Lúcia em 1998"><figcaption>Lúcia - 1998</figcaption></figure>
-      <figure><img src="assets/isabel-sandra-1998.webp" alt="Isabel e Sandra em 1998"><figcaption>Isabel e Sandra - 1998</figcaption></figure>
-      <figure><img src="assets/maria-fatima-1999.webp" alt="Maria de Fátima em 1999"><figcaption>Maria de Fátima - 1999</figcaption></figure>
+      <figure class="on"><img src="assets/fachada-2018.webp" alt="Fachada d'O Brasileiro em 2018" width="816" height="635"><figcaption>O Brasileiro - 2018</figcaption></figure>
+      <figure><img src="assets/arnaldo-anabela.webp" alt="Arnaldo e Anabela" width="1000" height="631"><figcaption>Arnaldo e Anabela</figcaption></figure>
+      <figure><img src="assets/anabela-arnaldo-1986.webp" alt="Anabela e Arnaldo em 1986" width="1000" height="667"><figcaption>Anabela e Arnaldo - 1986</figcaption></figure>
+      <figure><img src="assets/lucia-1998.webp" alt="Lúcia em 1998" width="1000" height="667"><figcaption>Lúcia - 1998</figcaption></figure>
+      <figure><img src="assets/isabel-sandra-1998.webp" alt="Isabel e Sandra em 1998" width="1000" height="667"><figcaption>Isabel e Sandra - 1998</figcaption></figure>
+      <figure><img src="assets/maria-fatima-1999.webp" alt="Maria de Fátima em 1999" width="1000" height="666"><figcaption>Maria de Fátima - 1999</figcaption></figure>
       <button type="button" class="sl-btn sl-prev" aria-label="Anterior">&#8249;</button>
       <button type="button" class="sl-btn sl-next" aria-label="Seguinte">&#8250;</button>
       <div class="sl-dots"></div>
+      <button type="button" class="mpause" aria-label="Pausar fotografias"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg></button>
     </div>
   </div>
 </section>
@@ -457,6 +467,9 @@ body:has(.nav.open) .cookie{display:none}
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, held=false;
   function reset(){ clearInterval(t); if(still||held) return; t=setInterval(function(){ go(i+1); },5000); }
   function hold(v){ held=v; reset(); }
+  var pb=root.querySelector('.mpause');
+  function setPB(){ pb.classList.toggle('paused',still); pb.setAttribute('aria-label',still?'Retomar fotografias':'Pausar fotografias'); }
+  pb.onclick=function(){ still=!still; setPB(); if(!still) go(i+1); reset(); }; setPB();
   root.addEventListener('mouseenter',function(){hold(true);}); root.addEventListener('mouseleave',function(){hold(root.contains(document.activeElement));});
   root.addEventListener('focusin',function(){hold(true);}); root.addEventListener('focusout',function(e){ if(!root.contains(e.relatedTarget)) hold(root.matches(':hover')); });
   root.querySelector('.sl-prev').onclick=function(){ go(i-1); reset(); };
@@ -477,17 +490,17 @@ body:has(.nav.open) .cookie{display:none}
     </div>
     <div class="menu-grid">
       <article class="card clk" data-open="refeicoes">
-        <div class="img"><img src="assets/menu-refeicoes.webp" alt="Pratos tradicionais portugueses da Tasquinha do Brasileiro: carne, peixe e acompanhamentos" loading="lazy"></div>
+        <div class="img"><img src="assets/menu-refeicoes.webp" alt="Pratos tradicionais portugueses da Tasquinha do Brasileiro: carne, peixe e acompanhamentos" loading="lazy" width="1000" height="667"></div>
         <h3><button type="button" class="card-btn" data-i18n="m1t">Refeições</button></h3>
         <p data-i18n="m1p">Pratos tradicionais portugueses, feitos com a calma de sempre.</p>
       </article>
       <article class="card clk" data-open="petiscos">
-        <div class="img"><img src="assets/petiscos-show.webp" alt="Petiscos tradicionais portugueses servidos na Tasquinha do Brasileiro em Viseu" loading="lazy"></div>
+        <div class="img"><img src="assets/petiscos-show.webp" alt="Petiscos tradicionais portugueses servidos na Tasquinha do Brasileiro em Viseu" loading="lazy" width="1000" height="667"></div>
         <h3><button type="button" class="card-btn" data-i18n="m2t">Petiscos</button></h3>
         <p data-i18n="m2p">Pequenos prazeres disponíveis a qualquer hora.</p>
       </article>
       <article class="card clk" data-open="takeaway">
-        <div class="img"><img src="assets/menu-takeaway.webp" alt="Embalagens de take-away da Tasquinha do Brasileiro" loading="lazy"></div>
+        <div class="img"><img src="assets/menu-takeaway.webp" alt="Embalagens de take-away da Tasquinha do Brasileiro" loading="lazy" width="1000" height="558"></div>
         <h3><button type="button" class="card-btn" data-i18n="m3t">Take-away</button></h3>
         <p data-i18n="m3p">Partilhe memórias e sabores no conforto de casa.</p>
       </article>
@@ -501,28 +514,28 @@ body:has(.nav.open) .cookie{display:none}
     <p class="ntext">Menus concebidos especialmente para a época natalícia, para jantares de família, empresa ou amigos.</p>
     <div class="natal-grid">
       <article class="ncard" data-open="natal-presepio">
-        <img class="nico" src="assets/icon-presepio.svg" alt="">
+        <img class="nico" src="assets/icon-presepio.svg" alt="" width="40" height="40">
         <p class="nlab">Para petiscar</p>
         <h3><button type="button" class="card-btn">Presépio</button></h3>
         <p class="nprice">27 € <span>p/ pessoa</span></p>
         <p class="ndesc">Petiscos ao centro, na medida ideal para partilhar, para que não falte comida nem bebida à boa companhia.</p>
       </article>
       <article class="ncard" data-open="natal-azevinho">
-        <img class="nico nico-wide" src="assets/icon-azevinho.svg" alt="">
+        <img class="nico nico-wide" src="assets/icon-azevinho.svg" alt="" width="60" height="30">
         <p class="nlab">Tradicional</p>
         <h3><button type="button" class="card-btn">Azevinho</button></h3>
         <p class="nprice">30 € <span>p/ pessoa</span></p>
         <p class="ndesc">Os sabores de sempre da nossa cozinha, servidos com amor, como numa consoada à portuguesa.</p>
       </article>
       <article class="ncard gold" data-open="natal-estrela">
-        <img class="nico" src="assets/icon-estrela.svg" alt="">
+        <img class="nico" src="assets/icon-estrela.svg" alt="" width="40" height="40">
         <p class="nlab">Premium</p>
         <h3><button type="button" class="card-btn">Estrela</button></h3>
         <p class="nprice">35 € <span>p/ pessoa</span></p>
         <p class="ndesc">A escolha mais exclusiva da época, com sabores selecionados e pratos de eleição.</p>
       </article>
     </div>
-    <p class="ntext nnovo"><strong>Novidade:</strong> este ano pode oferecer a prenda de bem comer com o <span class="vt" tabindex="0">Voucher Tasquinha<span class="vt-pop"><img src="assets/voucher-tasquinha.webp" alt="Voucher de oferta da Tasquinha do Brasileiro" loading="lazy"></span></span>, <br><span class="nsm">disponível junto dos nossos colaboradores.</span></p>
+    <p class="ntext nnovo"><strong>Novidade:</strong> este ano pode oferecer a prenda de bem comer com o <span class="vt" tabindex="0">Voucher Tasquinha<span class="vt-pop"><img src="assets/voucher-tasquinha.webp" alt="Voucher de oferta da Tasquinha do Brasileiro" loading="lazy" width="672" height="900"></span></span>, <br><span class="nsm">disponível junto dos nossos colaboradores.</span></p>
     <div class="modal-cta" style="text-align:center;margin-top:var(--s4)">
       <a class="btn line" href="https://wa.me/351928057856?text=Ol%C3%A1%2C%20quero%20reservar%20um%20jantar%20de%20Natal" target="_blank" rel="noopener">Reservar para o Natal</a>
     </div>
@@ -538,33 +551,36 @@ body:has(.nav.open) .cookie{display:none}
       <p data-i18n="cat3">Trabalhamos com fruta fresca e preparamos as sobremesas no próprio dia, o mais perto possível do momento de servir, para manter a qualidade que faz da Tasquinha a nossa casa e proporcionar momentos de prazer a todos os convidados.</p>
       <p data-i18n="cat4">Cada proposta é única, pensada para criar momentos memoráveis com o sabor da tasquinha.</p>
     </div>
+  <div class="mq-wrap">
   <div class="marquee" aria-hidden="true">
     <div class="track">
-        <figure class="tile"><img src="assets/catering-1.webp" alt="Mesa de catering com croissants e bolinhos fritos da Tasquinha do Brasileiro" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-2.webp" alt="Croissants e sumo de laranja num serviço de catering em Viseu" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-3.webp" alt="Mesa de catering com croissants recheados e bebidas" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-4.webp" alt="Mesa de catering com fruta fresca, frutos vermelhos e molhos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-5.webp" alt="Espetadas de fruta fresca e cenoura num catering da Tasquinha" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-6.webp" alt="Sobremesas em copo com frutos vermelhos para eventos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-7.webp" alt="Cestinhas de massa estaladiça com sobremesas de catering" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-8.webp" alt="Sobremesas em copo com creme e chocolate para eventos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-1.webp" alt="Mesa de catering com croissants e bolinhos fritos da Tasquinha do Brasileiro" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-2.webp" alt="Croissants e sumo de laranja num serviço de catering em Viseu" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-3.webp" alt="Mesa de catering com croissants recheados e bebidas" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-4.webp" alt="Mesa de catering com fruta fresca, frutos vermelhos e molhos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-5.webp" alt="Espetadas de fruta fresca e cenoura num catering da Tasquinha" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-6.webp" alt="Sobremesas em copo com frutos vermelhos para eventos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-7.webp" alt="Cestinhas de massa estaladiça com sobremesas de catering" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-8.webp" alt="Sobremesas em copo com creme e chocolate para eventos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-1.webp" alt="Mesa de catering com croissants e bolinhos fritos da Tasquinha do Brasileiro" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-2.webp" alt="Croissants e sumo de laranja num serviço de catering em Viseu" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-3.webp" alt="Mesa de catering com croissants recheados e bebidas" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-4.webp" alt="Mesa de catering com fruta fresca, frutos vermelhos e molhos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-5.webp" alt="Espetadas de fruta fresca e cenoura num catering da Tasquinha" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-6.webp" alt="Sobremesas em copo com frutos vermelhos para eventos" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-7.webp" alt="Cestinhas de massa estaladiça com sobremesas de catering" loading="lazy"></figure>
-        <figure class="tile"><img src="assets/catering-8.webp" alt="Sobremesas em copo com creme e chocolate para eventos" loading="lazy"></figure>
+        <figure class="tile"><img src="assets/catering-1.webp" alt="Mesa de catering com croissants e bolinhos fritos da Tasquinha do Brasileiro" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-2.webp" alt="Croissants e sumo de laranja num serviço de catering em Viseu" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-3.webp" alt="Mesa de catering com croissants recheados e bebidas" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-4.webp" alt="Mesa de catering com fruta fresca, frutos vermelhos e molhos" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-5.webp" alt="Espetadas de fruta fresca e cenoura num catering da Tasquinha" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-6.webp" alt="Sobremesas em copo com frutos vermelhos para eventos" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-7.webp" alt="Cestinhas de massa estaladiça com sobremesas de catering" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-8.webp" alt="Sobremesas em copo com creme e chocolate para eventos" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-1.webp" alt="Mesa de catering com croissants e bolinhos fritos da Tasquinha do Brasileiro" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-2.webp" alt="Croissants e sumo de laranja num serviço de catering em Viseu" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-3.webp" alt="Mesa de catering com croissants recheados e bebidas" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-4.webp" alt="Mesa de catering com fruta fresca, frutos vermelhos e molhos" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-5.webp" alt="Espetadas de fruta fresca e cenoura num catering da Tasquinha" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-6.webp" alt="Sobremesas em copo com frutos vermelhos para eventos" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-7.webp" alt="Cestinhas de massa estaladiça com sobremesas de catering" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-8.webp" alt="Sobremesas em copo com creme e chocolate para eventos" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-1.webp" alt="Mesa de catering com croissants e bolinhos fritos da Tasquinha do Brasileiro" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-2.webp" alt="Croissants e sumo de laranja num serviço de catering em Viseu" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-3.webp" alt="Mesa de catering com croissants recheados e bebidas" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-4.webp" alt="Mesa de catering com fruta fresca, frutos vermelhos e molhos" loading="lazy" width="900" height="675"></figure>
+        <figure class="tile"><img src="assets/catering-5.webp" alt="Espetadas de fruta fresca e cenoura num catering da Tasquinha" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-6.webp" alt="Sobremesas em copo com frutos vermelhos para eventos" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-7.webp" alt="Cestinhas de massa estaladiça com sobremesas de catering" loading="lazy" width="675" height="900"></figure>
+        <figure class="tile"><img src="assets/catering-8.webp" alt="Sobremesas em copo com creme e chocolate para eventos" loading="lazy" width="900" height="675"></figure>
     </div>
+  </div>
+  <button type="button" class="mpause" aria-label="Pausar fotografias do catering"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1"/><rect x="9.5" y="2.5" width="3" height="11" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.6v10.8a.6.6 0 0 0 .9.5l8.4-5.4a.6.6 0 0 0 0-1L5.4 2.1a.6.6 0 0 0-.9.5z"/></svg></button>
   </div>
   <p class="cater-note"><span data-i18n="catN1">Para mais informações ou para pedir orçamento,</span> <a href="https://wa.me/351928057856" target="_blank" rel="noopener" data-i18n="catLink">contacte-nos pelo WhatsApp</a>.</p>
   </div>
@@ -972,12 +988,12 @@ body:has(.nav.open) .cookie{display:none}
       <div class="icons fic">
   <a class="ic" href="https://www.facebook.com/TasquinhadoBrasileiro" target="_blank" rel="noopener" aria-label="Facebook"><svg class="fb-glyph" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.3h-3.2V8.4c0-.9.3-1.6 1.6-1.6h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.3h2.8V22z"/></svg></a>
   <a class="ic" href="https://www.instagram.com/tasquinhadobrasileiro/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
-  <a class="ic" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><img class="tc-a" src="assets/tc-owl-cream.svg" alt="TripAdvisor"><img class="tc-b" src="assets/tc-owl-gold.svg" alt=""></a>
+  <a class="ic" href="https://www.tripadvisor.pt/Restaurant_Review-g189149-d17323219-Reviews-Tasquinha_do_Brasileiro-Viseu_Viseu_District_Northern_Portugal.html" target="_blank" rel="noopener" aria-label="TripAdvisor"><img class="tc-a" src="assets/tc-owl-cream.svg" alt="TripAdvisor" width="154" height="196"><img class="tc-b" src="assets/tc-owl-gold.svg" alt="" width="154" height="196"></a>
 </div>
     </div>
   </div>
   <div class="foot-bottom">
-    <img class="foot-logo" src="assets/logo-light.svg" alt="Tasquinha do Brasileiro">
+    <img class="foot-logo" src="assets/logo-light.svg" alt="Tasquinha do Brasileiro" width="139" height="89">
     <p class="foot-info">© <span id="ano">2026</span> Tasquinha do Brasileiro<br>Viseu, Portugal</p>
     <nav class="legal-links" aria-label="Legal">
   <a href="politica-privacidade.html" data-i18n="legalPriv">Política de Privacidade</a>
@@ -1076,13 +1092,19 @@ const I18N = {
   });
   window.addEventListener('resize',()=>document.querySelectorAll('.modal:not([hidden])').forEach(syncRail));
   const mq=document.querySelector('.marquee');
-  if(mq && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
-    const tr=mq.querySelector('.track'); let x=0, v=0.7, target=0.7;
-    mq.addEventListener('mouseenter',()=>{ target=0.12; });
-    mq.addEventListener('mouseleave',()=>{ target=0.7; });
+  if(mq){
+    const tr=mq.querySelector('.track'), pb=document.querySelector('.mq-wrap .mpause');
+    let paused=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), hover=false;
+    const speed=()=>paused?0:(hover?0.12:0.7);
+    let x=0, v=speed(), target=v;
+    const setPB=()=>{ pb.classList.toggle('paused',paused); pb.setAttribute('aria-label',paused?'Retomar fotografias do catering':'Pausar fotografias do catering'); target=speed(); };
+    pb.addEventListener('click',()=>{ paused=!paused; setPB(); }); setPB();
+    mq.addEventListener('mouseenter',()=>{ hover=true; target=speed(); });
+    mq.addEventListener('mouseleave',()=>{ hover=false; target=speed(); });
     const step=()=>{
       const setW=tr.scrollWidth/3;
-      v+=(target-v)*0.04;
+      v+=(target-v)*0.04; if(Math.abs(target-v)<0.005) v=target;
+      if(v===0){ requestAnimationFrame(step); return; }
       x-=v; if(-x>=setW) x+=setW;
       tr.style.transform='translate3d('+x+'px,0,0)';
       requestAnimationFrame(step);
