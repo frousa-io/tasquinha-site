@@ -38,14 +38,14 @@ h1{font-family:Metafora,serif;font-weight:700;line-height:1.2;letter-spacing:.06
 h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-style:normal;line-height:1.2;letter-spacing:.04em;margin:0}
 h2{font-size:clamp(24px,4vw,34px)}
 h3{font-size:18px;letter-spacing:.1em}
-.kicker{font-size:11px;letter-spacing:.2em;margin:0 0 var(--s2)}
+.kicker{font-size:12px;letter-spacing:.2em;margin:0 0 var(--s2)}
 .label{font-size:13px;letter-spacing:.22em;margin:0 0 var(--s2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--bordo);cursor:pointer;background:var(--bordo);color:var(--cream);transition:background-color .2s ease,color .2s ease;text-decoration:none;font-family:DecimaPro,sans-serif;font-size:14px;letter-spacing:.14em;text-align:center;text-transform:uppercase}
 .btn.line{background:transparent;color:var(--bordo);border:1px solid var(--bordo)}
 .btn:hover,.btn:active{background:var(--cream);color:var(--bordo)}
 .btn.line:hover,.btn.line:active{background:var(--bordo);color:var(--cream)}
 .btns .btn:not(.line):hover,.btns .btn:not(.line):active{background:transparent;color:var(--bordo)}
-.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s3);font-size:10px;letter-spacing:.14em}
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s3);font-size:12px;letter-spacing:.14em}
 .legal-links a{text-decoration:none;border-bottom:1px solid rgba(122,26,36,.3)}
 .foot{background:var(--bordo);color:var(--cream);padding:var(--s6) var(--s3) var(--s5);text-align:center;text-transform:none;letter-spacing:.03em;font-family:MetaforaLight,serif;font-size:13px;line-height:1.7}
 .foot-logo{width:96px;height:auto;margin:0 auto var(--s3)}
@@ -62,6 +62,7 @@ h3{font-size:18px;letter-spacing:.1em}
 @media (max-width:767px){.tile{width:220px}}
 .modal{position:fixed;inset:0;z-index:90;background:rgba(42,20,23,.55);display:flex;align-items:center;justify-content:center;padding:16px}
 .modal[hidden]{display:none}
+html.modal-open,html.modal-open body{overflow:hidden}
 .modal *{text-transform:uppercase}
 .modal-box{position:relative;display:flex;background:var(--cream);border-radius:16px;max-width:560px;width:100%;max-height:88vh;overflow:hidden;text-align:left;letter-spacing:.02em;line-height:1.5}
 .mbody{flex:1;min-width:0;overflow-y:auto;max-height:88vh;padding:48px 28px 28px;scrollbar-width:none}
@@ -79,8 +80,8 @@ h3{font-size:18px;letter-spacing:.1em}
 .mnote{font-family:MetaforaLight,serif;font-size:13px;font-style:italic;opacity:.85;margin:var(--s2) 0 0;text-align:left}
 .natal-grid{display:grid;gap:var(--s3);margin-top:var(--s4)}
 .ncard{border:1px solid rgba(122,26,36,.25);border-radius:16px;padding:var(--s4) var(--s3);text-align:center;cursor:pointer;transition:background .3s}
-.ncard:hover,.ncard:focus-visible{background:rgba(122,26,36,.06);outline:none}
-.ncard .nlab{font-size:11px;letter-spacing:.16em;margin:0}
+.ncard:hover{background:rgba(122,26,36,.06)}
+.ncard .nlab{font-size:12px;letter-spacing:.16em;margin:0}
 .ncard h3{font-size:22px;letter-spacing:.06em;margin:var(--s1) 0}
 .nprice{font-family:Metafora,serif;font-weight:700;font-size:20px;margin:0 0 var(--s2)}
 .nprice span{font-family:MetaforaLight,serif;font-weight:400;font-size:12px}
@@ -96,11 +97,13 @@ h3{font-size:18px;letter-spacing:.1em}
 .natal .btn.line{color:var(--cream);border-color:var(--cream)}
 .natal .btn.line:hover,.natal .btn.line:active{background:var(--cream);color:var(--bordo);border-color:var(--cream)}
 .ncard{color:var(--cream);border-color:rgba(243,234,219,.35)}
-.ncard:hover,.ncard:focus-visible{background:rgba(243,234,219,.08)}
+.ncard:hover,.ncard:focus-within{background:rgba(243,234,219,.08)}
+.ncard:has(.card-btn:focus-visible){outline:2px solid var(--cream);outline-offset:4px}
+.ncard.gold:has(.card-btn:focus-visible){outline-color:#F0D38A}
 .ncard .nico{display:block;margin:0 auto var(--s1);width:56px;height:56px;object-fit:contain}
 .ncard .nico-wide{width:88px}
 .ncard.gold{background:linear-gradient(135deg,#F0D38A 0%,#D4A94F 55%,#B8862E 100%);color:var(--bordo);border-color:transparent;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.ncard.gold:hover,.ncard.gold:focus-visible{background:linear-gradient(135deg,#F6DE9E 0%,#DDB35F 55%,#C4923A 100%)}
+.ncard.gold:hover,.ncard.gold:focus-within{background:linear-gradient(135deg,#F6DE9E 0%,#DDB35F 55%,#C4923A 100%)}
 .ncard.gold .nlab{color:var(--bordo)}
 .nsm{font-size:12px;letter-spacing:.04em}
 .nnovo strong{font-family:Metafora,serif;font-weight:700;color:#D4A94F;font-size:17px;letter-spacing:.04em}
@@ -113,20 +116,21 @@ h3{font-size:18px;letter-spacing:.1em}
 .xmas-bar .xc{display:inline-flex;align-items:center;gap:10px;padding-right:56px}
 .xmas-bar .xc[aria-hidden]{display:none}
 .xmas-bar:hover{background:#6a1420}
-@media (max-width:767px){.xmas-bar{justify-content:flex-start;font-size:11px;letter-spacing:.1em;padding:0}.xmas-bar .xc[aria-hidden]{display:inline-flex}.xmas-bar .tk{animation:xtick 14s linear infinite}}
+@media (max-width:767px){.xmas-bar{justify-content:flex-start;font-size:12px;letter-spacing:.1em;padding:0}.xmas-bar .xc[aria-hidden]{display:inline-flex}.xmas-bar .tk{animation:xtick 14s linear infinite}}
 @keyframes xtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (min-width:768px){.xmas-bar .tk{display:flex;width:100%}.xmas-bar .xc:not([aria-hidden]){display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;flex:1 1 auto;padding-right:0;gap:0}.xmas-bar .xc:not([aria-hidden])>span:first-child{justify-self:end;margin-right:14px}.xmas-bar .xc:not([aria-hidden])>span:last-child{justify-self:start;margin-left:14px}.xmas-bar .xc:not([aria-hidden]) .xn{justify-self:center}}
-.mlegal{font-family:MetaforaLight,serif;font-size:11px;letter-spacing:.06em;line-height:1.6;opacity:.85;margin:var(--s3) 0 0;text-align:left}
+.mlegal{font-family:MetaforaLight,serif;font-size:12px;letter-spacing:.06em;line-height:1.6;opacity:.85;margin:var(--s3) 0 0;text-align:left}
 .modal-cta{text-align:center;margin-top:var(--s3)}
 .modal-soon{text-align:center;font-family:MetaforaLight,serif;font-size:15px;margin:0 0 var(--s2)}
-.card[data-open]{cursor:pointer}
+.card.clk,.ncard{cursor:pointer}
+.card-btn{all:unset;cursor:pointer}
 .card .img img{transition:transform .45s ease}
 .card h3,.card p,.card a.cta{transition:transform .3s ease;transform-origin:left center}
 .card h3{margin-bottom:-10px}
-.card[data-open]:hover .img img,.card[data-open]:focus-visible .img img{transform:scale(1.06)}
-.card[data-open]:hover h3,.card[data-open]:focus-visible h3{transform:scale(1.06)}
-.card[data-open]:hover p,.card[data-open]:focus-visible p{transform:scale(1.03)}
-.card[data-open]:focus-visible{outline:2px solid var(--bordo);outline-offset:6px;border-radius:14px}
+.card.clk:hover .img img,.card.clk:focus-within .img img{transform:scale(1.06)}
+.card.clk:hover h3,.card.clk:focus-within h3{transform:scale(1.06)}
+.card.clk:hover p,.card.clk:focus-within p{transform:scale(1.03)}
+.card.clk:has(.card-btn:focus-visible){outline:2px solid var(--bordo);outline-offset:6px;border-radius:14px}
 .foot-cols{display:grid;gap:var(--s4);text-align:left;margin-bottom:var(--s5)}
 .foot{--gold:#D4A94F}
 .foot a{transition:color .2s ease}
@@ -136,13 +140,13 @@ h3{font-size:18px;letter-spacing:.1em}
 .fh{font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-size:19px;letter-spacing:.12em;text-transform:uppercase;opacity:.9;margin:0 0 4px;font-weight:700;line-height:1.2}
 .addrbox{display:flex;flex-direction:column;gap:0}
 .hbox,.telbox{display:flex;flex-direction:column;gap:0}
-.hrs2{margin:-2px 0 0;font-family:MetaforaLight,serif;font-size:11px;letter-spacing:.02em;text-transform:none;opacity:.75;line-height:1.4}
+.hrs2{margin:-2px 0 0;font-family:MetaforaLight,serif;font-size:12px;letter-spacing:.02em;text-transform:none;opacity:.75;line-height:1.4}
 .hrs strong{font-family:Metafora,serif;font-weight:700;font-size:16px;letter-spacing:.03em}
 .foot a{color:var(--cream)}
 .foot .addr{font-family:Metafora,serif;font-weight:700;font-size:16px;letter-spacing:.03em;text-transform:none;text-decoration:none;line-height:1.25}
-.foot .landmark{font-size:11px;opacity:.75;letter-spacing:.02em;text-transform:none;margin:3px 0 0;line-height:1.4}
+.foot .landmark{font-size:12px;opacity:.75;letter-spacing:.02em;text-transform:none;margin:3px 0 0;line-height:1.4}
 .foot .tel{font-family:Metafora,serif;font-size:16px;letter-spacing:.04em;text-decoration:none;text-transform:none;line-height:1.6}
-.foot .legal-line{font-size:11px;opacity:.75;margin:-2px 0 0;letter-spacing:.02em;text-transform:none}
+.foot .legal-line{font-size:12px;opacity:.75;margin:-2px 0 0;letter-spacing:.02em;text-transform:none}
 .foot .fic{display:grid;grid-template-columns:repeat(3,24px);justify-content:start;gap:18px;margin:var(--s2) 0 0;color:var(--cream)}
 .foot .fic .ic{width:24px;height:24px;border:0;padding:0;border-radius:0;color:inherit;transition:color .2s ease;display:inline-flex;align-items:center;justify-content:center;overflow:visible}
 .foot .fic .ic>img.tc-b{display:none}
@@ -160,14 +164,14 @@ h3{font-size:18px;letter-spacing:.1em}
 .foot .legal-links a{border-bottom:0;color:var(--cream);opacity:.85}
 .foot .legal-links a:hover{opacity:1;text-decoration:underline}
 .foot .legal-links .sep{opacity:.6}
-@media (max-width:767px){.foot .legal-links{flex-wrap:nowrap;gap:6px;font-size:10px;letter-spacing:0}.foot .legal-links a{white-space:nowrap}}
+@media (max-width:767px){.foot .legal-links{gap:6px 14px;font-size:12px;letter-spacing:.02em}.foot .legal-links .sep{display:none}.foot .legal-links a{white-space:nowrap}}
 .cookie{position:fixed;left:var(--s2);right:var(--s2);bottom:var(--s2);max-width:300px;margin:0;z-index:80;background:var(--bordo);color:var(--cream);border-radius:12px;padding:12px 14px;display:none;box-shadow:0 8px 20px rgba(42,20,23,.2)}
 @media (min-width:768px){.cookie{left:var(--s4);right:auto;bottom:var(--s4)}}
 .cookie.show{display:block}
-.cookie p{margin:0 0 10px;font-size:11px;line-height:1.5;letter-spacing:.04em;text-transform:none}
+.cookie p{margin:0 0 10px;font-size:12px;line-height:1.5;letter-spacing:.04em;text-transform:none}
 .cookie .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .cookie button{height:32px;padding:0 var(--s3);border-radius:999px;border:1px solid var(--cream);background:var(--cream);color:var(--bordo);font-family:DecimaPro,sans-serif;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.cookie a{font-size:10px;letter-spacing:.12em;color:var(--cream)}
+.cookie a{font-size:12px;letter-spacing:.12em;color:var(--cream)}
 .cookie button[data-consent="decline"]{background:transparent;color:var(--cream)}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s}
@@ -177,17 +181,17 @@ h3{font-size:18px;letter-spacing:.1em}
 .nav.past .brand{opacity:1}
 .feat{margin:var(--s5) 0 0}
 .feat img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px}
-.nav ul{display:flex;align-items:center;gap:var(--s3);list-style:none;margin:0;padding:0;font-size:11px;letter-spacing:.16em}
+.nav ul{display:flex;align-items:center;gap:var(--s3);list-style:none;margin:0;padding:0;font-size:12px;letter-spacing:.16em}
 .nav ul a{text-decoration:none;color:var(--bordo);transition:color .2s ease}
 .nav ul a:hover,.nav ul a:focus-visible{color:#9B6B1C}
 .nav-foot{display:none}
 .nav ul{transition:opacity .4s ease}
 .nav:not(.past) ul,.nav:not(.past) .burger{opacity:0;pointer-events:none}
 .burger{transition:opacity .4s ease}
-.lang{display:flex;gap:var(--s1);font-size:10px;letter-spacing:.14em}
+.lang{display:flex;gap:var(--s1);font-size:12px;letter-spacing:.14em}
 .lang button{background:none;border:0;font:inherit;color:inherit;opacity:.55;cursor:pointer;padding:4px}
 .lang button[aria-pressed=true]{opacity:1;font-weight:700;text-decoration:underline}
-.scroll-hint{position:static;margin:0 0 calc(24px + 100lvh - 100svh);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:.16em;text-decoration:none;opacity:.8}
+.scroll-hint{position:static;margin:0 0 calc(24px + 100lvh - 100svh);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;letter-spacing:.16em;text-decoration:none;opacity:.8}
 .scroll-hint::after{content:"";width:1px;height:20px;background:currentColor}
 .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--bordo)}
 .burger span{display:block;width:22px;height:1.5px;background:currentColor;margin:5px auto}
@@ -227,10 +231,10 @@ h3{font-size:18px;letter-spacing:.1em}
 .faq summary::after{content:"+";float:right;font-size:20px;line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq details p{font-family:MetaforaLight,serif;font-size:15px;line-height:1.6;letter-spacing:.04em;margin:var(--s2) 0 0;text-transform:none}
-.card[data-open] .img{position:relative}
-.card[data-open] .img::after{content:"Clique para ver mais";position:absolute;left:0;right:0;bottom:0;padding:44px 14px 12px;background:linear-gradient(to top,rgba(42,20,23,.88) 0%,rgba(42,20,23,.45) 55%,rgba(42,20,23,0) 100%);color:var(--cream);font-family:Metafora,serif;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-align:center;pointer-events:none}
-@media (min-width:768px){.card[data-open] .img::after{display:none}}
-.ncard[data-open]::after{content:"Clique para ver mais";display:block;margin-top:var(--s3);padding-top:12px;border-top:1px solid currentColor;opacity:.85;font-family:Metafora,serif;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.card.clk .img{position:relative}
+.card.clk .img::after{content:"Clique para ver mais";position:absolute;left:0;right:0;bottom:0;padding:44px 14px 12px;background:linear-gradient(to top,rgba(42,20,23,.88) 0%,rgba(42,20,23,.45) 55%,rgba(42,20,23,0) 100%);color:var(--cream);font-family:Metafora,serif;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-align:center;pointer-events:none}
+@media (min-width:768px){.card.clk .img::after{display:none}}
+.ncard[data-open]::after{content:"Clique para ver mais";display:block;margin-top:var(--s3);padding-top:12px;border-top:1px solid currentColor;opacity:.85;font-family:Metafora,serif;font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
 @media (min-width:768px){.ncard[data-open]::after{display:none}}
 .kidsp{font-family:MetaforaLight,serif;font-size:15px;line-height:1.7;letter-spacing:.04em;text-transform:none;margin:0 0 var(--s2);text-align:left}
 .voucher-img{display:block;width:min(220px,62%);height:auto;margin:var(--s3) auto 0;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.28)}
@@ -241,7 +245,8 @@ h3{font-size:18px;letter-spacing:.1em}
 .wa-menu[hidden]{display:none}
 .wa-menu p{margin:0 0 var(--s1);font-family:Metafora,serif;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--bordo)}
 .wa-menu a{display:block;padding:10px 12px;margin-top:6px;border-radius:10px;background:rgba(122,26,36,.07);color:var(--bordo);text-decoration:none;font-family:MetaforaLight,serif;font-size:14px;letter-spacing:.03em;line-height:1.35}
-.wa-menu a:hover,.wa-menu a:focus-visible{background:rgba(122,26,36,.16);outline:none}
+.wa-menu a:hover,.wa-menu a:focus-visible{background:rgba(122,26,36,.16)}
+.wa-menu a:focus-visible{outline:2px solid var(--bordo);outline-offset:2px}
 .wa-free{display:flex;gap:6px;margin-top:6px}
 .wa-free input{flex:1;min-width:0;border:1px solid rgba(122,26,36,.2);background:#fffaf0;border-radius:10px;padding:10px 12px;font-family:MetaforaLight,serif;font-size:16px;color:var(--ink);outline:none}
 .wa-free input::placeholder{color:rgba(122,26,36,.35)}
@@ -253,31 +258,33 @@ h3{font-size:18px;letter-spacing:.1em}
 .vt-pop img{display:block;width:100%;height:auto;border-radius:14px;transform-origin:center;transition:transform .12s linear}
 .vt.open .vt-pop{opacity:1;transform:translate(-50%,0) scale(1)}
 @media (hover:hover) and (pointer:fine){.vt:hover .vt-pop,.vt:focus-visible .vt-pop{opacity:1;transform:translate(-50%,0) scale(1)}}
-.vt:focus-visible{outline:none}
+.vt:focus-visible{outline:2px solid var(--cream);outline-offset:3px;border-radius:2px}
 .foot{box-shadow:0 100vh 0 var(--bordo)}
 .band{height:280px;background:url(assets/band.jpg) center 30%/cover fixed no-repeat}
 .menu-grid{display:grid;gap:var(--s4);margin-top:var(--s5)}
 .card{display:flex;flex-direction:column;gap:var(--s2)}
 .card .img{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:rgba(122,26,36,.08);display:flex;align-items:center;justify-content:center}
 .card .img img{width:100%;height:100%;object-fit:cover}
-.card .img .ph{font-size:11px;letter-spacing:.14em;color:rgba(122,26,36,.6)}
+.card .img .ph{font-size:12px;letter-spacing:.14em;color:rgba(122,26,36,.6)}
 .card p{margin:0;font-size:12px;line-height:1.7;letter-spacing:.1em}
-.card a.cta{align-self:flex-start;font-size:11px;letter-spacing:.16em;text-decoration:none;border-bottom:1px solid var(--bordo);padding-bottom:2px;margin-top:var(--s1)}
+.card a.cta{align-self:flex-start;font-size:12px;letter-spacing:.16em;text-decoration:none;border-bottom:1px solid var(--bordo);padding-bottom:2px;margin-top:var(--s1)}
 .mail{max-width:440px;margin:0 auto;display:flex;flex-direction:column;gap:var(--s2);text-align:center}
 .mailsec{padding-top:var(--s4)}
 @media (min-width:768px){.mail{max-width:820px}.mail .q{white-space:nowrap}}
 .mail .q{font-family:Metafora,serif;font-weight:700;font-size:15px;letter-spacing:.1em;line-height:1.5;margin:0 0 var(--s1)}
 .mail input[type=email]{width:100%;height:52px;padding:0 var(--s3);border:1px solid rgba(122,26,36,.35);border-radius:999px;background:#fff;color:var(--bordo);font:inherit;font-size:13px;letter-spacing:.08em;text-transform:none}
+.natal :focus-visible,.foot :focus-visible,.cookie :focus-visible,.xmas-bar:focus-visible,.slides :focus-visible{outline-color:var(--cream)}
+.xmas-bar:focus-visible{outline-offset:-4px}
 .mail input[type=email]:focus{outline:2px solid var(--bordo);outline-offset:2px}
-.consent{display:flex;align-items:center;justify-content:center;gap:var(--s1);font-size:10px;letter-spacing:.1em;line-height:1.5}
+.consent{display:flex;align-items:center;justify-content:center;gap:var(--s1);font-size:12px;letter-spacing:.1em;line-height:1.5}
 .consent input{margin:0;flex:0 0 auto;accent-color:var(--bordo)}
 .mail button{align-self:center;width:min(300px,100%);height:56px;margin-top:var(--s1);border-radius:999px;border:0;background:var(--bordo);color:var(--cream);font-family:DecimaPro,sans-serif;font-size:14px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
 @media (min-width:768px){.mail button{min-width:240px;width:auto;padding:0 var(--s4)}}
 .contact{display:flex;flex-direction:column;align-items:center;gap:var(--s3);text-align:center}
 .addr{text-decoration:none;font-family:Metafora,serif;font-size:17px;letter-spacing:.06em;line-height:1.5}
-.addr small{display:block;margin-top:var(--s1);font-family:MetaforaLight,serif;font-size:11px;letter-spacing:.14em}
+.addr small{display:block;margin-top:var(--s1);font-family:MetaforaLight,serif;font-size:12px;letter-spacing:.14em}
 .tel{font-family:Metafora,serif;font-size:20px;letter-spacing:.06em;text-decoration:none}
-.legal-line{font-size:10px;letter-spacing:.12em;margin:calc(var(--s1)*-1) 0 0;opacity:.8}
+.legal-line{font-size:12px;letter-spacing:.12em;margin:calc(var(--s1)*-1) 0 0;opacity:.8}
 .icons{display:flex;gap:var(--s2);align-items:center;justify-content:center;flex-wrap:wrap}
 .ic{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(122,26,36,.25);text-decoration:none}
 .ic:hover{background:rgba(122,26,36,.08)}
@@ -303,7 +310,7 @@ h3{font-size:18px;letter-spacing:.1em}
   .nav.open .nav-foot .ic{width:auto;height:auto;border:0;border-radius:0}
   .nav.open .nav-foot .ic>svg{width:22px;height:22px}
   .nav.open .nav-foot .ic>img{height:24px;width:auto;display:block}
-  .nav.open .nav-foot .tel-note{font-size:11px;letter-spacing:.04em;color:var(--bordo);opacity:.8;margin:-4px 0 14px}
+  .nav.open .nav-foot .tel-note{font-size:12px;letter-spacing:.04em;color:var(--bordo);opacity:.8;margin:-4px 0 14px}
   .ic{width:72px;height:48px;border-radius:24px}
 .ic > svg{width:28px;height:28px}
 .ic > img{height:28px;width:auto;display:block}
@@ -315,12 +322,13 @@ body:has(.nav.open) .cookie{display:none}
   .btns .btn{width:auto;flex:1 1 0;min-width:0;height:48px;padding:0 10px;font-size:11px;letter-spacing:.08em;white-space:nowrap}
   .split img{aspect-ratio:4/3}
 }
-@media (prefers-reduced-motion:reduce){ .band{background-attachment:scroll} }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slides figure{transition:none}.xmas-bar .tk{animation:none!important}.xmas-bar{justify-content:center!important}.xmas-bar .xc[aria-hidden]{display:none!important}.xmas-bar .xc{padding-right:0}}
+@media (prefers-reduced-motion:reduce) and (max-width:767px){.xmas-bar .xc>span:not(.xn){display:none}}
 .mintro-txt{max-width:640px;margin:var(--s4) auto 0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .hero .logo .cls-1{fill:#881319}
 .hero .hero-h1{margin:0;max-width:none;font-size:inherit;line-height:1}
-.natal-off .xmas-bar,.natal-off #natal,.natal-off .nav li:has(>a[href="#natal"]),.natal-off .faq-natal{display:none}
+.natal-off .xmas-bar,.natal-off #natal,.natal-off .nav li:has(>a[href="#natal"]){display:none}
 @media (max-width:767px){.cookie{right:84px}}
 .mintro-txt p{font-family:MetaforaLight,serif;font-size:15px;line-height:1.6;letter-spacing:.04em;margin:0 0 var(--s3);text-align:left}
 </style>
@@ -426,15 +434,15 @@ body:has(.nav.open) .cookie{display:none}
       <p>Hoje a tasquinha continua no núcleo familiar: a Chef Anabela, mulher do Arnaldo, e as filhas, que trazem inovação sem perder a tradição. A mesma receita, o mesmo cuidado.</p>
       <p>A tasquinha será sempre do Brasileiro, mas a comida será tradicionalmente portuguesa.</p>
     </div>
-    <div class="slides" id="slides" aria-roledescription="carrossel">
+    <div class="slides" id="slides" role="region" aria-roledescription="carrossel" aria-label="Fotografias da história da casa">
       <figure class="on"><img src="assets/fachada-2018.webp" alt="Fachada d'O Brasileiro em 2018"><figcaption>O Brasileiro - 2018</figcaption></figure>
       <figure><img src="assets/arnaldo-anabela.webp" alt="Arnaldo e Anabela"><figcaption>Arnaldo e Anabela</figcaption></figure>
       <figure><img src="assets/anabela-arnaldo-1986.webp" alt="Anabela e Arnaldo em 1986"><figcaption>Anabela e Arnaldo - 1986</figcaption></figure>
       <figure><img src="assets/lucia-1998.webp" alt="Lúcia em 1998"><figcaption>Lúcia - 1998</figcaption></figure>
       <figure><img src="assets/isabel-sandra-1998.webp" alt="Isabel e Sandra em 1998"><figcaption>Isabel e Sandra - 1998</figcaption></figure>
       <figure><img src="assets/maria-fatima-1999.webp" alt="Maria de Fátima em 1999"><figcaption>Maria de Fátima - 1999</figcaption></figure>
-      <button class="sl-btn sl-prev" aria-label="Anterior">&#8249;</button>
-      <button class="sl-btn sl-next" aria-label="Seguinte">&#8250;</button>
+      <button type="button" class="sl-btn sl-prev" aria-label="Anterior">&#8249;</button>
+      <button type="button" class="sl-btn sl-next" aria-label="Seguinte">&#8250;</button>
       <div class="sl-dots"></div>
     </div>
   </div>
@@ -443,10 +451,14 @@ body:has(.nav.open) .cookie{display:none}
 (function(){
   var root=document.getElementById('slides'); if(!root) return;
   var slides=root.querySelectorAll('figure'), dots=root.querySelector('.sl-dots'), i=0, t;
-  slides.forEach(function(_,k){ var b=document.createElement('button'); b.setAttribute('aria-label','Foto '+(k+1)); b.onclick=function(){go(k);reset();}; dots.appendChild(b); });
-  function show(){ slides.forEach(function(f,k){ f.classList.toggle('on',k===i); }); dots.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===i); }); }
+  slides.forEach(function(_,k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Foto '+(k+1)); b.onclick=function(){go(k);reset();}; dots.appendChild(b); });
+  function show(){ slides.forEach(function(f,k){ f.classList.toggle('on',k===i); }); dots.querySelectorAll('button').forEach(function(b,k){ b.classList.toggle('on',k===i); if(k===i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); }); }
   function go(k){ i=(k+slides.length)%slides.length; show(); }
-  function reset(){ clearInterval(t); t=setInterval(function(){ go(i+1); },5000); }
+  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, held=false;
+  function reset(){ clearInterval(t); if(still||held) return; t=setInterval(function(){ go(i+1); },5000); }
+  function hold(v){ held=v; reset(); }
+  root.addEventListener('mouseenter',function(){hold(true);}); root.addEventListener('mouseleave',function(){hold(root.contains(document.activeElement));});
+  root.addEventListener('focusin',function(){hold(true);}); root.addEventListener('focusout',function(e){ if(!root.contains(e.relatedTarget)) hold(root.matches(':hover')); });
   root.querySelector('.sl-prev').onclick=function(){ go(i-1); reset(); };
   root.querySelector('.sl-next').onclick=function(){ go(i+1); reset(); };
   show(); reset();
@@ -464,19 +476,19 @@ body:has(.nav.open) .cookie{display:none}
       <p>Quando preferir, pode sempre levar o conforto da tasquinha para casa: peça o seu take-away e aproveite a cozinha tradicional portuguesa no conforto do seu lar.</p>
     </div>
     <div class="menu-grid">
-      <article class="card" data-open="refeicoes" tabindex="0" role="button">
+      <article class="card clk" data-open="refeicoes">
         <div class="img"><img src="assets/menu-refeicoes.webp" alt="Pratos tradicionais portugueses da Tasquinha do Brasileiro: carne, peixe e acompanhamentos" loading="lazy"></div>
-        <h3 data-i18n="m1t">Refeições</h3>
+        <h3><button type="button" class="card-btn" data-i18n="m1t">Refeições</button></h3>
         <p data-i18n="m1p">Pratos tradicionais portugueses, feitos com a calma de sempre.</p>
       </article>
-      <article class="card" data-open="petiscos" tabindex="0" role="button">
+      <article class="card clk" data-open="petiscos">
         <div class="img"><img src="assets/petiscos-show.webp" alt="Petiscos tradicionais portugueses servidos na Tasquinha do Brasileiro em Viseu" loading="lazy"></div>
-        <h3 data-i18n="m2t">Petiscos</h3>
+        <h3><button type="button" class="card-btn" data-i18n="m2t">Petiscos</button></h3>
         <p data-i18n="m2p">Pequenos prazeres disponíveis a qualquer hora.</p>
       </article>
-      <article class="card" data-open="takeaway" tabindex="0" role="button">
+      <article class="card clk" data-open="takeaway">
         <div class="img"><img src="assets/menu-takeaway.webp" alt="Embalagens de take-away da Tasquinha do Brasileiro" loading="lazy"></div>
-        <h3 data-i18n="m3t">Take-away</h3>
+        <h3><button type="button" class="card-btn" data-i18n="m3t">Take-away</button></h3>
         <p data-i18n="m3p">Partilhe memórias e sabores no conforto de casa.</p>
       </article>
     </div>
@@ -488,24 +500,24 @@ body:has(.nav.open) .cookie{display:none}
     <h2>Natal</h2>
     <p class="ntext">Menus concebidos especialmente para a época natalícia, para jantares de família, empresa ou amigos.</p>
     <div class="natal-grid">
-      <article class="ncard" data-open="natal-presepio" tabindex="0" role="button">
+      <article class="ncard" data-open="natal-presepio">
         <img class="nico" src="assets/icon-presepio.svg" alt="">
         <p class="nlab">Para petiscar</p>
-        <h3>Presépio</h3>
+        <h3><button type="button" class="card-btn">Presépio</button></h3>
         <p class="nprice">27 € <span>p/ pessoa</span></p>
         <p class="ndesc">Petiscos ao centro, na medida ideal para partilhar, para que não falte comida nem bebida à boa companhia.</p>
       </article>
-      <article class="ncard" data-open="natal-azevinho" tabindex="0" role="button">
+      <article class="ncard" data-open="natal-azevinho">
         <img class="nico nico-wide" src="assets/icon-azevinho.svg" alt="">
         <p class="nlab">Tradicional</p>
-        <h3>Azevinho</h3>
+        <h3><button type="button" class="card-btn">Azevinho</button></h3>
         <p class="nprice">30 € <span>p/ pessoa</span></p>
         <p class="ndesc">Os sabores de sempre da nossa cozinha, servidos com amor, como numa consoada à portuguesa.</p>
       </article>
-      <article class="ncard gold" data-open="natal-estrela" tabindex="0" role="button">
+      <article class="ncard gold" data-open="natal-estrela">
         <img class="nico" src="assets/icon-estrela.svg" alt="">
         <p class="nlab">Premium</p>
-        <h3>Estrela</h3>
+        <h3><button type="button" class="card-btn">Estrela</button></h3>
         <p class="nprice">35 € <span>p/ pessoa</span></p>
         <p class="ndesc">A escolha mais exclusiva da época, com sabores selecionados e pratos de eleição.</p>
       </article>
@@ -922,13 +934,13 @@ body:has(.nav.open) .cookie{display:none}
         <p>Para consultar os horários, veja o rodapé deste site ou o <a href="https://share.google/jwl54v46t9Kaj5WVU" target="_blank" rel="noopener" style="color:var(--bordo)">Google Business Profile</a>.</p>
         <p>Para alterações pontuais, esteja atento às nossas redes sociais.</p>
       </details>
-      <details class="faq-natal">
+      <details>
         <summary>Posso oferecer uma refeição como prenda?</summary>
-        <p>Sim. Este ano pode oferecer a prenda de bem comer com o Voucher Tasquinha, disponível junto dos nossos colaboradores.</p>
+        <p>Sim. Pode oferecer a prenda de bem comer com o Voucher Tasquinha, disponível durante todo o ano junto dos nossos colaboradores.</p>
       </details>
     </div>
   </div>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Porque se chama Tasquinha do Brasileiro?", "acceptedAnswer": {"@type": "Answer", "text": "O nome vem dos nossos avós, Eduardo e Mariana, que abriram a Tasca e Hospedaria ‘O Brasileiro’ em Viseu, em 1965, depois de viverem uma década no Brasil. Hoje a cozinha é tradicionalmente portuguesa. A história completa está em A nossa história."}}, {"@type": "Question", "name": "Que tipo de comida servem?", "acceptedAnswer": {"@type": "Answer", "text": "Servimos cozinha tradicionalmente portuguesa, com petiscos e pratos de sempre. A avó Mariana trouxe com ela a famosa Feijoada à Brasileira, tão cobiçada e procurada pelos nossos clientes, e as Iscas de fígado de cebolada e a Picanha, uma confeção inspirada nas saudades que tinha da cozinha brasileira."}}, {"@type": "Question", "name": "Fazem jantares de grupo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Pode reservar um jantar de grupo connosco e podemos averiguar a temática e a ementa para a sua ocasião. Conte-nos pelo WhatsApp."}}, {"@type": "Question", "name": "Como faço uma reserva?", "acceptedAnswer": {"@type": "Answer", "text": "Pode reservar pelo WhatsApp ou por chamada para o 928 057 856."}}, {"@type": "Question", "name": "Como encomendo take-away?", "acceptedAnswer": {"@type": "Answer", "text": "Pode fazer a sua encomenda de take-away pelo WhatsApp."}}, {"@type": "Question", "name": "Fazem catering para eventos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Para pedir orçamento, contacte-nos pelo WhatsApp."}}, {"@type": "Question", "name": "Onde fica o restaurante e qual é o horário?", "acceptedAnswer": {"@type": "Answer", "text": "O restaurante encontra-se em frente à Loja do Cidadão, na Rua Camilo Castelo Branco, 3510-427 Viseu. Para consultar os horários, veja o rodapé deste site ou o Google Business Profile. Para alterações pontuais, esteja atento às nossas redes sociais."}}, {"@type": "Question", "name": "Posso oferecer uma refeição como prenda?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Este ano pode oferecer a prenda de bem comer com o Voucher Tasquinha, disponível junto dos nossos colaboradores."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Porque se chama Tasquinha do Brasileiro?", "acceptedAnswer": {"@type": "Answer", "text": "O nome vem dos nossos avós, Eduardo e Mariana, que abriram a Tasca e Hospedaria ‘O Brasileiro’ em Viseu, em 1965, depois de viverem uma década no Brasil. Hoje a cozinha é tradicionalmente portuguesa. A história completa está em A nossa história."}}, {"@type": "Question", "name": "Que tipo de comida servem?", "acceptedAnswer": {"@type": "Answer", "text": "Servimos cozinha tradicionalmente portuguesa, com petiscos e pratos de sempre. A avó Mariana trouxe com ela a famosa Feijoada à Brasileira, tão cobiçada e procurada pelos nossos clientes, e as Iscas de fígado de cebolada e a Picanha, uma confeção inspirada nas saudades que tinha da cozinha brasileira."}}, {"@type": "Question", "name": "Fazem jantares de grupo?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Pode reservar um jantar de grupo connosco e podemos averiguar a temática e a ementa para a sua ocasião. Conte-nos pelo WhatsApp."}}, {"@type": "Question", "name": "Como faço uma reserva?", "acceptedAnswer": {"@type": "Answer", "text": "Pode reservar pelo WhatsApp ou por chamada para o 928 057 856."}}, {"@type": "Question", "name": "Como encomendo take-away?", "acceptedAnswer": {"@type": "Answer", "text": "Pode fazer a sua encomenda de take-away pelo WhatsApp."}}, {"@type": "Question", "name": "Fazem catering para eventos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Para pedir orçamento, contacte-nos pelo WhatsApp."}}, {"@type": "Question", "name": "Onde fica o restaurante e qual é o horário?", "acceptedAnswer": {"@type": "Answer", "text": "O restaurante encontra-se em frente à Loja do Cidadão, na Rua Camilo Castelo Branco, 3510-427 Viseu. Para consultar os horários, veja o rodapé deste site ou o Google Business Profile. Para alterações pontuais, esteja atento às nossas redes sociais."}}, {"@type": "Question", "name": "Posso oferecer uma refeição como prenda?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Pode oferecer a prenda de bem comer com o Voucher Tasquinha, disponível durante todo o ano junto dos nossos colaboradores."}}]}</script>
 </section>
 <footer class="foot" id="contactos">
   <div class="wrap foot-cols">
@@ -1024,9 +1036,19 @@ const I18N = {
 })();
 
 (function(){
+  let opener=null;
+  const FOC='a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])';
+  const openM=(m,from)=>{
+    opener=from||document.activeElement; m.hidden=false; document.documentElement.classList.add('modal-open');
+    const x=m.querySelector('.modal-x'); if(x) x.focus(); const bd=m.querySelector('.mbody'); if(bd) bd.scrollTop=0; syncRail(m);
+  };
+  const closeM=(m)=>{
+    if(m.hidden) return; m.hidden=true; document.documentElement.classList.remove('modal-open');
+    if(opener&&document.contains(opener)){ const f=opener.matches(FOC)?opener:opener.querySelector('.card-btn'); if(f) f.focus(); }
+    opener=null;
+  };
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{
-    const m=document.getElementById(b.dataset.open); if(!m) return;
-    m.hidden=false; const x=m.querySelector('.modal-x'); if(x) x.focus(); const bd=m.querySelector('.mbody'); if(bd) bd.scrollTop=0; syncRail(m);
+    const m=document.getElementById(b.dataset.open); if(m) openM(m,b);
   }));
   const syncRail=(m)=>{
     const b=m.querySelector('.mbody'), r=m.querySelector('.mrail'), t=m.querySelector('.mthumb');
@@ -1041,12 +1063,18 @@ const I18N = {
     t.style.top=(p*max)+'px';
   };
   document.querySelectorAll('.modal').forEach(m=>{
-    m.addEventListener('click',e=>{ if(e.target===m || e.target.closest('[data-close]')) m.hidden=true; });
+    m.addEventListener('click',e=>{ if(e.target===m || e.target.closest('[data-close]')) closeM(m); });
+    m.addEventListener('keydown',e=>{
+      if(e.key!=='Tab') return;
+      const f=[...m.querySelectorAll(FOC)].filter(el=>el.getClientRects().length); if(!f.length) return;
+      const a=f[0], z=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===a){ e.preventDefault(); z.focus(); }
+      else if(!e.shiftKey&&document.activeElement===z){ e.preventDefault(); a.focus(); }
+    });
     const b=m.querySelector('.mbody');
     if(b) b.addEventListener('scroll',()=>syncRail(m),{passive:true});
   });
   window.addEventListener('resize',()=>document.querySelectorAll('.modal:not([hidden])').forEach(syncRail));
-  document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); el.click(); } }));
   const mq=document.querySelector('.marquee');
   if(mq && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
     const tr=mq.querySelector('.track'); let x=0, v=0.7, target=0.7;
@@ -1061,7 +1089,7 @@ const I18N = {
     };
     requestAnimationFrame(step);
   }
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal').forEach(m=>m.hidden=true); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.modal:not([hidden])').forEach(closeM); });
 })();
 </script>
 <script src="assets/consent.js" defer></script>
