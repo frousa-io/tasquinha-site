@@ -26,7 +26,6 @@ h3{font-size:18px;letter-spacing:.1em}
 .xmas-bar strong{font-weight:400;color:#E2C47E}
 .xmas-bar:hover{background:#6a1420}
 @media (max-width:767px){.xmas-bar{justify-content:flex-start;font-size:12px;letter-spacing:.1em;padding:0}}
-@keyframes xtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .foot{--gold:#D4A94F}
 .foot a{transition:color .2s ease}
 .foot a:hover,.foot a:focus-visible{color:var(--gold)}
@@ -61,3 +60,5 @@ h3{font-size:18px;letter-spacing:.1em}
 .doc .lb h1{font-size:clamp(28px,5vw,42px);margin:0 0 var(--s2)}
 .link-btn{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .foot :focus-visible,.cookie :focus-visible{outline-color:var(--cream)}
+html,body{overflow-x:clip}
+h1,h2,h3{text-wrap:balance}

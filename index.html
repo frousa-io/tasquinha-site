@@ -32,6 +32,7 @@
 :root{--bordo:#7A1A24;--cream:#F3EADB;--ink:#2a1417;--s1:8px;--s2:16px;--s3:24px;--s4:32px;--s5:48px;--s6:72px;--s7:112px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
 html,body{margin:0;background:var(--cream);color:var(--bordo);font-family:MetaforaLight,serif;font-size:14px;line-height:1.7;letter-spacing:.12em;text-transform:uppercase}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
@@ -41,6 +42,7 @@ h1{font-family:Metafora,serif;font-weight:700;line-height:1.2;letter-spacing:.06
 h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-style:normal;line-height:1.2;letter-spacing:.04em;margin:0}
 h2{font-size:clamp(24px,4vw,34px)}
 h3{font-size:18px;letter-spacing:.1em}
+h1,h2,h3{text-wrap:balance}
 .kicker{font-size:12px;letter-spacing:.2em;margin:0 0 var(--s2)}
 .label{font-size:13px;letter-spacing:.22em;margin:0 0 var(--s2)}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:56px;padding:0 var(--s4);border-radius:999px;border:1px solid var(--bordo);cursor:pointer;background:var(--bordo);color:var(--cream);transition:background-color .2s ease,color .2s ease;text-decoration:none;font-family:DecimaPro,sans-serif;font-size:14px;letter-spacing:.14em;text-align:center;text-transform:uppercase}
@@ -90,7 +92,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .ncard p.ndesc{font-family:MetaforaLight,serif;font-size:14px;line-height:1.5;margin:0}
 .ntext{font-family:MetaforaLight,serif;font-size:15px;line-height:1.5;max-width:640px;margin:var(--s3) auto 0;text-align:center}
 .mprice{font-family:Metafora,serif;font-weight:700;font-size:16px;text-align:center;margin:0 0 var(--s3)}
-@media (min-width:768px){.natal-grid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto)}.ncard{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;row-gap:0}}
+@media (min-width:768px){.natal-grid{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto)}.ncard{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start;row-gap:0}}
 .natal{background:var(--bordo);color:var(--cream)}
 .natal .wrap{text-align:center}
 .natal h2{color:var(--cream)}
@@ -104,9 +106,9 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .ncard.gold:has(.card-btn:focus-visible){outline-color:#F0D38A}
 .ncard .nico{display:block;margin:0 auto var(--s1);width:56px;height:56px;object-fit:contain}
 .ncard .nico-wide{width:88px}
-.ncard.gold{background:linear-gradient(135deg,#F0D38A 0%,#D4A94F 55%,#B8862E 100%);color:var(--bordo);border-color:transparent;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.ncard.gold:hover,.ncard.gold:focus-within{background:linear-gradient(135deg,#F6DE9E 0%,#DDB35F 55%,#C4923A 100%)}
-.ncard.gold .nlab{color:var(--bordo)}
+.ncard.gold{background:linear-gradient(135deg,#F0D38A 0%,#D4A94F 55%,#C99A45 100%);color:#5C121B;border-color:transparent;box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.ncard.gold:hover,.ncard.gold:focus-within{background:linear-gradient(135deg,#F6DE9E 0%,#DDB35F 55%,#CFA24C 100%)}
+.ncard.gold .nlab{color:#5C121B}
 .nsm{font-size:12px;letter-spacing:.04em}
 .nnovo strong{font-family:Metafora,serif;font-weight:700;color:#D4A94F;font-size:17px;letter-spacing:.04em}
 .xmas-bar{position:absolute;top:0;left:0;right:0;min-height:40px;z-index:60;display:flex;align-items:center;justify-content:center;background:var(--bordo);color:var(--cream);text-decoration:none;font-family:DecimaPro,sans-serif;font-size:12px;letter-spacing:.14em;line-height:1.5;text-transform:uppercase;text-align:center;padding:8px 16px;overflow:hidden;white-space:nowrap}
@@ -120,7 +122,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .xmas-bar:hover{background:#6a1420}
 @media (max-width:767px){.xmas-bar{justify-content:flex-start;font-size:12px;letter-spacing:.1em;padding:0}.xmas-bar .xc[aria-hidden]{display:inline-flex}.xmas-bar .tk{animation:xtick 14s linear infinite}}
 @keyframes xtick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media (min-width:768px){.xmas-bar .tk{display:flex;width:100%}.xmas-bar .xc:not([aria-hidden]){display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;flex:1 1 auto;padding-right:0;gap:0}.xmas-bar .xc:not([aria-hidden])>span:first-child{justify-self:end;margin-right:14px}.xmas-bar .xc:not([aria-hidden])>span:last-child{justify-self:start;margin-left:14px}.xmas-bar .xc:not([aria-hidden]) .xn{justify-self:center}}
+@media (min-width:768px){.xmas-bar .tk{display:flex;width:100%}.xmas-bar .xc:not([aria-hidden]){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;width:100%;flex:1 1 auto;padding-right:0;gap:0}.xmas-bar .xc:not([aria-hidden])>span:first-child{justify-self:end;margin-right:14px}.xmas-bar .xc:not([aria-hidden])>span:last-child{justify-self:start;margin-left:14px}.xmas-bar .xc:not([aria-hidden]) .xn{justify-self:center}}
 .mlegal{font-family:MetaforaLight,serif;font-size:12px;letter-spacing:.06em;line-height:1.6;opacity:.85;margin:var(--s3) 0 0;text-align:left}
 .modal-cta{text-align:center;margin-top:var(--s3)}
 .card.clk,.ncard{cursor:pointer}
@@ -158,7 +160,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .foot .fic .ic>*{flex:0 0 auto}
 .foot .fic .ic:hover{background:none;color:var(--gold)}
 .foot-bottom{text-align:center}
-@media (min-width:768px){.foot-cols{grid-template-columns:repeat(3,1fr);gap:var(--s5)}}
+@media (min-width:768px){.foot-cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}}
 .foot-info{margin:0 0 var(--s4);font-size:13px;opacity:.85}
 .foot .legal-links{gap:var(--s1) var(--s3);font-size:12px;letter-spacing:.02em}
 .foot .legal-links a{border-bottom:0;color:var(--cream);opacity:.85}
@@ -211,7 +213,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .slides figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}
 .slides figure.on{opacity:1}
 .slides img{width:100%;height:100%;object-fit:cover;display:block}
-.slides figcaption{position:absolute;left:0;right:0;top:0;padding:12px 16px;z-index:1;color:var(--cream);background:linear-gradient(rgba(42,20,23,.6),rgba(42,20,23,0));font-family:Metafora,serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-align:left}
+.slides figcaption{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);padding:6px 12px;border-radius:999px;z-index:1;color:var(--cream);background:rgba(42,20,23,.75);font-family:Metafora,serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-align:left}
 .sl-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--cream);font-size:34px;cursor:pointer;z-index:2;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.55)}
 .sl-prev{left:12px}.sl-next{right:12px}
 .mpause{position:absolute;right:10px;bottom:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(42,20,23,.55);color:var(--cream);transition:background-color .2s ease}
@@ -248,16 +250,16 @@ html.modal-open,html.modal-open body{overflow:hidden}
 @media (max-width:767px){.wa-tip{right:14px;bottom:80px}}
 @media (prefers-reduced-motion:reduce){.wa-tip{transition:none}}
 .wa-fab[hidden]{display:none}
-.wa-menu{position:fixed;right:18px;bottom:84px;z-index:80;background:var(--cream);border:1px solid rgba(122,26,36,.2);border-radius:14px;padding:var(--s2);width:min(270px,calc(100vw - 36px));box-shadow:0 10px 30px rgba(42,20,23,.25)}
+.wa-menu{position:fixed;right:18px;bottom:84px;z-index:80;background:var(--cream);border:1px solid rgba(122,26,36,.2);border-radius:14px;padding:var(--s2);width:min(270px,calc(100% - 36px));box-shadow:0 10px 30px rgba(42,20,23,.25)}
 .wa-menu[hidden]{display:none}
 .wa-menu p{margin:0 0 var(--s1);font-family:Metafora,serif;font-weight:700;font-size:13px;letter-spacing:.06em;color:var(--bordo)}
 .wa-menu a{display:block;padding:10px 12px;margin-top:6px;border-radius:10px;background:rgba(122,26,36,.07);color:var(--bordo);text-decoration:none;font-family:MetaforaLight,serif;font-size:14px;letter-spacing:.03em;line-height:1.35}
 .wa-menu a:hover,.wa-menu a:focus-visible{background:rgba(122,26,36,.16)}
 .wa-menu a:focus-visible{outline:2px solid var(--bordo);outline-offset:2px}
 .wa-free{display:flex;gap:6px;margin-top:6px}
-.wa-free input{flex:1;min-width:0;border:1px solid rgba(122,26,36,.2);background:#fffaf0;border-radius:10px;padding:10px 12px;font-family:MetaforaLight,serif;font-size:16px;color:var(--ink);outline:none}
+.wa-free input{flex:1;min-width:0;border:1px solid rgba(122,26,36,.2);background:#fffaf0;border-radius:10px;padding:10px 12px;font-family:MetaforaLight,serif;font-size:16px;color:var(--ink)}
 .wa-free input::placeholder{color:rgba(122,26,36,.35)}
-.wa-free input:focus{border-color:var(--bordo)}
+.wa-free input:focus-visible{outline:2px solid var(--bordo);outline-offset:2px}
 .wa-free button{width:42px;border:0;border-radius:10px;background:var(--bordo);color:var(--cream);font-size:16px;cursor:pointer}
 @media (max-width:767px){.wa-fab{bottom:14px;right:14px}.wa-menu{bottom:80px;right:14px}}
 .vt{position:relative;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer;display:inline-block}
@@ -284,7 +286,7 @@ html.modal-open,html.modal-open body{overflow:hidden}
 .ic:hover{background:rgba(122,26,36,.08)}
 @media (min-width:768px){
   .nav ul{display:flex}
-  .menu-grid{grid-template-columns:repeat(3,1fr)}
+  .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .btns{flex-direction:row;justify-content:center}
   .btns .btn{width:auto;min-width:240px}
   .hero{padding:var(--s7) var(--s4) var(--s4)}
@@ -872,7 +874,7 @@ body:has(.nav.open) .cookie{display:none}
         <li><span>Ovos rotos</span><small>Batata frita & ovo a escorrer. À escolha: alheira, presunto ou cogumelos</small></li>
         <li><span>Ovos mexidos com alheira</span><small>Cremosos, com alheira esfarelada</small></li>
         <li><span>Pica-pau</span><small>Tiras de vitela salteadas com pickles, alho & cerveja</small></li>
-        <li><span>Iscas de fígado de cebolada</span><small>Fígado em vinha d'alhos, com cebolada lenta</small></li>
+        <li><span>Iscas de fígado de cebolada</span><small>Fígado em vinha d’alhos, com cebolada lenta</small></li>
         <li><span>Sardinha petinga</span><small>Frita & estaladiça, para comer à mão</small></li>
         <li><span>Bacalhau à lagareiro lascado</span><small>Lascas de bacalhau com azeite & alho</small></li>
         <li><span>Moelas</span><small>Estufadas lentamente em molho de tomate à moda da casa</small></li>
